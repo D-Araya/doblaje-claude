@@ -9,6 +9,7 @@ from pathlib import Path
 MOTOR = Path(__file__).resolve().parents[1] / "motor"
 sys.path.insert(0, str(MOTOR))
 sys.dont_write_bytecode = True
+import comun  # noqa: E402
 import glosario  # noqa: E402
 import preparar  # noqa: E402
 import pronunciacion  # noqa: E402
@@ -40,6 +41,16 @@ class Claves(unittest.TestCase):
     def test_ignora_lo_propio(self):
         r = self.claves("1 - A/1. x.mp4", "apuntes/videos_es/S01_L01_es.mp4", "descarga/original.mp4")
         self.assertEqual(len(r), 1)
+
+
+class Nombres(unittest.TestCase):
+    def test_nombre_final(self):
+        for clave, ruta, bien in (("S01_L01", "1 - A/1 -Intro.mp4", "S01_L01 - Intro.mp4"),
+                                  ("S02_L10", "2/10. Using API.mp4", "S02_L10 - Using API.mp4"),
+                                  ("S02_L03", "2.3 Tools.mkv", "S02_L03 - Tools.mp4"),
+                                  ("S01_L02", "5 errores.mp4", "S01_L02 - 5 errores.mp4"),
+                                  ("S01_L04", "4.mp4", "S01_L04 - 4.mp4")):
+            self.assertEqual(comun.nombre_final(clave, ruta), bien)
 
 
 class Glosario(unittest.TestCase):

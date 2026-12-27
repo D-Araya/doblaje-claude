@@ -25,7 +25,7 @@ import time
 import wave
 from pathlib import Path
 
-from comun import (APUNTES, AUDIOS, CONFIG, CURSO, IDIOMA3, TRADUCCIONES, VIDEOS, escribir_atomico, ffprobe,
+from comun import (APUNTES, AUDIOS, CONFIG, CURSO, IDIOMA3, TRADUCCIONES, VIDEOS, video_es, escribir_atomico, ffprobe,
                    fuente, voz_de)
 from glosario import para_voz
 from traducir import hash_textos
@@ -155,7 +155,7 @@ def doblar(clave: str, force: bool) -> int:
         return 1
     src, pista_en = fuente(clave, CURSO / datos["source"])
     srt = TRADUCCIONES / f"{clave}_es.srt"
-    out_mp4 = VIDEOS / f"{clave}_es.mp4"
+    out_mp4 = video_es(clave)
     out_mp3 = AUDIOS / f"{clave}_es.mp3"
     m = datos.get("montaje")
     textos_voz = [para_voz(s["es"]) for s in segs]

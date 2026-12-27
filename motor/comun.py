@@ -37,6 +37,7 @@ DEFECTO = {
     "lote": 4,
     "max_tempo": 1.25,
     "max_atraso": 2.0,
+    "nombres_originales": True,        # S01_L01 - Título original.mp4; false: S01_L01_es.mp4
     "borrar_originales": False,
 }
 ISO3 = {"en": "eng", "pt": "por", "fr": "fra", "de": "deu", "it": "ita", "ja": "jpn", "ko": "kor", "zh": "zho",
@@ -66,6 +67,24 @@ def lecciones() -> list[tuple[str, Path]]:
     return [(k, CURSO / v["ruta"]) for k, v in leer_json(REGISTRO).items()]
 
 
+def nombre_final(clave: str, original: str) -> str:
+    """«S02_L05 - Título original.mp4»: el código delante mantiene el orden; se quita el número que ya está en él."""
+    titulo = Path(original).stem.strip()
+    m = re.match(r"(?:\d+[.\-_])?(\d+)\s*[-.):_]*\s*(?=\S)", titulo)
+    if m and int(m[1]) == int(clave.rsplit("_L", 1)[1]):
+        titulo = titulo[m.end():]
+    return f"{clave} - {titulo[:120].strip()}.mp4"
+
+
+def video_es(clave: str) -> Path:
+    """Ruta del MP4 doblado. Respeta el nombre corto de los cursos hechos antes de este cambio."""
+    corto = VIDEOS / f"{clave}_es.mp4"
+    reg = leer_json(REGISTRO).get(clave)
+    if not CONFIG["nombres_originales"] or not reg or corto.is_file():
+        return corto
+    return VIDEOS / nombre_final(clave, reg["ruta"])
+
+
 def esta_liberada(clave: str) -> bool:
     """El original se eliminó con liberar.py (su imagen y su audio siguen dentro del MP4 doblado)."""
     return clave in leer_json(LIBERADOS)
@@ -74,7 +93,7 @@ def esta_liberada(clave: str) -> bool:
 def fuente(clave: str, original: Path) -> tuple[Path, str]:
     """(archivo, pista) de donde sacar la imagen y el audio original, exista o no el archivo original."""
     if not original.is_file() and esta_liberada(clave):
-        return VIDEOS / f"{clave}_es.mp4", "0:a:1"
+        return video_es(clave), "0:a:1"
     return original, "0:a:0"
 
 

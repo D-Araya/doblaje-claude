@@ -19,7 +19,7 @@ import time
 import unicodedata
 from pathlib import Path
 
-from comun import (CONFIG, PARAR, TRADUCCIONES, VERIFICACION, VIDEOS, BloqueoWhisper, cargar_whisper as _cargar,
+from comun import (CONFIG, PARAR, TRADUCCIONES, VERIFICACION, video_es, BloqueoWhisper, cargar_whisper as _cargar,
                    escribir_atomico, leer_audio, lecciones)
 from glosario import REGLAS
 
@@ -80,7 +80,7 @@ def parecida(w: str, oidas: set[str]) -> bool:
 
 
 def estado_actual(clave: str) -> tuple[Path, int] | None:
-    mp4 = VIDEOS / f"{clave}_es.mp4"
+    mp4 = video_es(clave)
     return (mp4, mp4.stat().st_size) if mp4.is_file() else None
 
 

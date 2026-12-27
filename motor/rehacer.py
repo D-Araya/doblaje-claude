@@ -11,7 +11,7 @@ import os
 import shutil
 import sys
 
-from comun import LIBERADOS, TRADUCCIONES, VIDEOS, hash_pista, leer_json, lecciones, salida_utf8
+from comun import LIBERADOS, TRADUCCIONES, VIDEOS, video_es, hash_pista, leer_json, lecciones, salida_utf8
 from doblar import doblar, huella_voz
 from traducir import generar, leer_txt
 
@@ -38,7 +38,7 @@ for k, _ in lecciones():
     print(f"{k}: {m}")
     if solo_lista:
         continue
-    mp4, previa = VIDEOS / f"{k}_es.mp4", VIDEOS / f"{k}_es.previa"
+    mp4, previa = video_es(k), VIDEOS / f"{k}_es.previa"
     if previa.exists():
         print(f"{k}: hay una copia de un intento cortado ({previa.name}); revísala antes de seguir")
         fallos += 1

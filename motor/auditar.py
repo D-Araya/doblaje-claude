@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 from comun import (APUNTES, AUDIOS, CONFIG, CURSO, IDIOMA3, LIBERADOS, TRADUCCIONES, TRANSCRIPCIONES, VERIFICACION,
-                   VIDEOS, ffprobe, hash_pista, leer_json, lecciones)
+                   video_es, ffprobe, hash_pista, leer_json, lecciones)
 from glosario import FONETICAS
 
 MAX_TEMPO = float(CONFIG["max_tempo"])
@@ -36,7 +36,7 @@ def archivos(k: str) -> dict[str, Path]:
         "es.md": TRADUCCIONES / f"{k}_es.md",
         "es.srt": TRADUCCIONES / f"{k}_es.srt",
         "es.mp3": AUDIOS / f"{k}_es.mp3",
-        "es.mp4": VIDEOS / f"{k}_es.mp4",
+        "es.mp4": video_es(k),
         "verificacion.txt": VERIFICACION / f"{k}.txt",
     }
 

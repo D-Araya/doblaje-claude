@@ -9,13 +9,13 @@ import json
 import sys
 from pathlib import Path
 
-from comun import APUNTES, CURSO, IDIOMA3, VIDEOS, duracion, ffprobe, leer_json, lecciones, salida_utf8
+from comun import APUNTES, CURSO, IDIOMA3, video_es, duracion, ffprobe, leer_json, lecciones, salida_utf8
 from doblar import run
 
 salida_utf8()
 salida = Path(sys.argv[1]) if len(sys.argv) > 1 else APUNTES / "video_completo_es.mp4"
 titulos = leer_json(APUNTES / "capitulos_es.json")
-items = [(k, VIDEOS / f"{k}_es.mp4", titulos.get(k) or p.stem.split(". ", 1)[-1]) for k, p in lecciones()]
+items = [(k, video_es(k), titulos.get(k) or p.stem.split(". ", 1)[-1]) for k, p in lecciones()]
 if faltan := [k for k, v, _ in items if not v.is_file()]:
     raise SystemExit(f"faltan lecciones dobladas: {faltan}")
 formatos = {tuple((s.get("codec_name"), s.get("width"), s.get("height"), s.get("sample_rate"), s.get("channels"))

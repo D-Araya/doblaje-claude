@@ -202,6 +202,7 @@ MI CURSO/
 ├── herramientas/             copia del motor
 └── apuntes/
     ├── videos_es/            ← LOS VIDEOS DOBLADOS
+    │   └── S01_L01 - Título original.mp4
     ├── audios_es/            voz en español, MP3
     ├── transcripciones/      texto original con minutos
     ├── traducciones/         traducción (.txt, .md y subtítulos .srt)
@@ -417,6 +418,7 @@ En `doblaje.json`, dentro del curso:
 | `lote` | `4` | Fragmentos a la vez: bájalo si falta memoria |
 | `max_tempo` | `1.25` | Aceleración máxima de una frase |
 | `max_atraso` | `2.0` | Atraso máximo de una frase, en segundos |
+| `nombres_originales` | `true` | Los videos salen como `S01_L01 - Título original.mp4`; con `false`, `S01_L01_es.mp4` |
 | `borrar_originales` | `false` | Autoriza a eliminar originales ya doblados |
 
 Para ver las voces disponibles: `uvx edge-tts --list-voices` (las españolas empiezan con `es-`). Después de cambiar la voz, ejecuta `rehacer`.

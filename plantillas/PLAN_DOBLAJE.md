@@ -25,7 +25,7 @@ Cada video tiene una clave `SXX_LYY` (sección y lección). La lista válida est
 | `transcripciones/` | `<clave>_en.json`, `<clave>_transcripcion.md` (el sufijo `_en` significa «original», sea cual sea el idioma) |
 | `traducciones/` | `<clave>_es.txt` (**la escribe el agente**) y, generados, `_es.json`, `_es.md`, `_es.srt` |
 | `audios_es/` | `<clave>_es.mp3` |
-| `videos_es/` | `<clave>_es.mp4`: imagen sin recodificar, audio 1 español (predeterminado), audio 2 original, subtítulos |
+| `videos_es/` | `<clave> - <título original>.mp4` (el nombre lo pone la herramienta; no lo cambies): imagen sin recodificar, audio 1 español (predeterminado), audio 2 original, subtítulos |
 | `verificacion/` | `<clave>.txt`: lo que Whisper oyó en el doblaje |
 
 ## 3. Fases

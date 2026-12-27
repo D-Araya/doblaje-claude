@@ -16,7 +16,7 @@ import sys
 import time
 
 from auditar import auditar
-from comun import CONFIG, CURSO, EXTENSIONES_VIDEO, LIBERADOS, REGISTRO, VIDEOS, escribir_atomico, ffprobe, hash_pista, leer_json
+from comun import CONFIG, CURSO, EXTENSIONES_VIDEO, LIBERADOS, REGISTRO, video_es, escribir_atomico, ffprobe, hash_pista, leer_json
 
 
 def liberar(clave: str, ejecutar: bool) -> int:
@@ -35,7 +35,7 @@ def liberar(clave: str, ejecutar: bool) -> int:
     if problemas:
         print(f"[liberar] {clave}: NO se elimina: {'; '.join(problemas)}")
         return 1
-    doblado = VIDEOS / f"{clave}_es.mp4"
+    doblado = video_es(clave)
     hv, ha = hash_pista(original, "0:v:0"), hash_pista(original, "0:a:0")
     if hash_pista(doblado, "0:v:0") != hv or hash_pista(doblado, "0:a:1") != ha:
         print(f"[liberar] {clave}: NO se elimina: el video doblado no contiene una copia idéntica")

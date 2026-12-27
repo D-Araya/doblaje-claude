@@ -5,18 +5,18 @@ import json
 import sys
 import time
 
-from comun import LIBERADOS, APUNTES, AUDIOS, TRADUCCIONES, TRANSCRIPCIONES, VERIFICACION, VIDEOS, escribir_atomico, leer_json, lecciones
+from comun import LIBERADOS, APUNTES, AUDIOS, TRADUCCIONES, TRANSCRIPCIONES, VERIFICACION, video_es, escribir_atomico, leer_json, lecciones
 
 
 def estado(k: str) -> tuple[str, ...]:
     t = (TRANSCRIPCIONES / f"{k}_en.json").is_file()
     tr = (TRADUCCIONES / f"{k}_es.json").is_file()
-    v = (VIDEOS / f"{k}_es.mp4").is_file() and (AUDIOS / f"{k}_es.mp3").is_file()
+    v = (video_es(k)).is_file() and (AUDIOS / f"{k}_es.mp3").is_file()
     ver = "-"
     rep = VERIFICACION / f"{k}.txt"
     if rep.is_file() and v:
         txt = rep.read_text(encoding="utf-8")
-        vigente = f"MP4_TAMANO: {(VIDEOS / f'{k}_es.mp4').stat().st_size}" in txt
+        vigente = f"MP4_TAMANO: {(video_es(k)).stat().st_size}" in txt
         ver = ("OK" if "RESULTADO: OK" in txt else "REVISAR") if vigente else "desactualizada"
     seg = ""
     if t:

@@ -8,7 +8,7 @@ import sys
 import time
 from pathlib import Path
 
-from comun import PARAR, TRADUCCIONES, VIDEOS, lecciones, salida_utf8
+from comun import PARAR, TRADUCCIONES, video_es, lecciones, salida_utf8
 
 salida_utf8()
 
@@ -23,7 +23,7 @@ quieto, completo = time.monotonic(), False
 while time.monotonic() - quieto < (2 if completo else 24) * 3600 and not PARAR.exists():
     completo = True
     for k, _ in lecciones():
-        t, mp4 = TRADUCCIONES / f"{k}_es.txt", VIDEOS / f"{k}_es.mp4"
+        t, mp4 = TRADUCCIONES / f"{k}_es.txt", video_es(k)
         completo &= mp4.is_file()
         if PARAR.exists() or not t.is_file() or time.time() - t.stat().st_mtime < 5:
             continue
