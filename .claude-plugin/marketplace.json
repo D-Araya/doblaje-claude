@@ -1,0 +1,14 @@
+{
+  "name": "doblaje-claude",
+  "owner": {
+    "name": "D-Araya"
+  },
+  "description": "Doblaje de cursos y videos al español con Claude Code",
+  "plugins": [
+    {
+      "name": "doblaje",
+      "source": "./",
+      "description": "Dobla cursos y videos al español: transcripción local, traducción del agente, voz, subtítulos, verificación y glosario de pronunciación."
+    }
+  ]
+}

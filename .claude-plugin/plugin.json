@@ -1,0 +1,22 @@
+{
+  "name": "doblaje",
+  "version": "1.0.0",
+  "description": "Dobla cursos y videos al español: transcripción local, traducción del agente, voz, subtítulos, verificación y glosario de pronunciación.",
+  "author": {
+    "name": "D-Araya"
+  },
+  "homepage": "https://github.com/D-Araya/doblaje-claude",
+  "repository": "https://github.com/D-Araya/doblaje-claude",
+  "keywords": [
+    "doblaje",
+    "español",
+    "dubbing",
+    "spanish",
+    "traducción",
+    "subtítulos",
+    "whisper",
+    "edge-tts",
+    "youtube",
+    "cursos"
+  ]
+}

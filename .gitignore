@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+# nunca subir cursos ni resultados
+apuntes/
+descarga/
+herramientas/
+/doblaje.json
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.m4v
+*.mp3
+*.wav
+.env
+.env.*
