@@ -10,6 +10,7 @@ MOTOR = Path(__file__).resolve().parents[1] / "motor"
 sys.path.insert(0, str(MOTOR))
 sys.dont_write_bytecode = True
 import comun  # noqa: E402
+import desfases  # noqa: E402
 import glosario  # noqa: E402
 import preparar  # noqa: E402
 import pronunciacion  # noqa: E402
@@ -51,6 +52,33 @@ class Nombres(unittest.TestCase):
                                   ("S01_L02", "5 errores.mp4", "S01_L02 - 5 errores.mp4"),
                                   ("S01_L04", "4.mp4", "S01_L04 - 4.mp4")):
             self.assertEqual(comun.nombre_final(clave, ruta), bien)
+
+
+class Ubicacion(unittest.TestCase):
+    def test_junto_al_original(self):
+        reg, cfg = comun.leer_json, dict(comun.CONFIG)
+        comun.leer_json = lambda _: {"S01_L01": {"ruta": "1 - A/1. Intro.mkv"}}
+        try:
+            comun.CONFIG["junto_al_original"] = True
+            self.assertEqual(comun.video_es("S01_L01"), comun.CURSO / "1 - A" / "1. Intro_es.mp4")
+            comun.CONFIG["junto_al_original"] = False
+            self.assertEqual(comun.video_es("S01_L01"), comun.VIDEOS / "S01_L01 - Intro.mp4")
+        finally:
+            comun.leer_json = reg
+            comun.CONFIG.clear()
+            comun.CONFIG.update(cfg)
+
+
+class Desfases(unittest.TestCase):
+    def test_detecta_tramo_corrido(self):
+        orig = [{f"o{i % 12}", f"p{i % 7}"} for i in range(84)]
+        bien = [{f"e{i % 12}", f"s{i % 7}"} for i in range(84)]
+        peso = desfases.aprender(list(zip(orig, bien)))
+        self.assertEqual(desfases.buscar(orig, bien, peso), [])
+        corrido = bien[:40] + [{"z"}] + bien[40:-1]
+        (a, b, d), = desfases.buscar(orig, corrido, peso)
+        self.assertEqual((b, d), (83, 1))
+        self.assertLessEqual(abs(a - 40), 2)
 
 
 class Glosario(unittest.TestCase):

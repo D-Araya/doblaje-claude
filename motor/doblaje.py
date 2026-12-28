@@ -12,6 +12,7 @@
   doblar         genera la voz y monta el video
   verificar      leccion <claves> | pendientes: transcribe el doblaje y lo compara
   huecos         busca tramos del original que quedaron sin transcribir
+  desfases       busca tramos donde la traducción quedó corrida respecto del original
   pronunciacion  probar | lote | agregar | quitar | buscar | guardar
   revisar        reúne en apuntes/REVISION.md lo que conviene escuchar o corregir
   donde          ubica una frase por minuto o por texto
@@ -43,7 +44,7 @@ DEPS = {  # orden: (archivo, paquetes de Python que necesita)
     "rehacer": ("rehacer.py", ("edge-tts",)),
     "comprobar": ("comprobar.py", ("edge-tts", "faster-whisper")),
     **{o: (f"{o}.py", ()) for o in ("servicios", "siguiente", "ver", "traducir", "fijar", "revisar", "donde",
-                                    "cerrar", "auditar", "liberar", "estado", "unir")},
+                                    "cerrar", "auditar", "desfases", "liberar", "estado", "unir")},
 }
 MODULO = {"faster-whisper": "faster_whisper", "edge-tts": "edge_tts", "numpy": "numpy"}
 

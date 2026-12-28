@@ -100,6 +100,8 @@ def main() -> int:
     ap.add_argument("--voz", default=DEFECTO["voz"])
     ap.add_argument("--borrar-originales", action="store_true",
                     help="permite que liberar.py elimine cada original ya doblado y comprobado")
+    ap.add_argument("--junto-al-original", action="store_true",
+                    help="deja cada video doblado en la carpeta de su original, como «Título original_es.mp4»")
     ap.add_argument("--ver", action="store_true", help="solo muestra qué lecciones detecta; no escribe nada")
     ap.add_argument("--actualizar", action="store_true", help="solo renueva la copia de las herramientas")
     a = ap.parse_args()
@@ -138,7 +140,8 @@ def main() -> int:
     ap_dir = curso / "apuntes"
     (ap_dir / "logs").mkdir(parents=True)
     copiar_motor(curso)
-    cfg = {**DEFECTO, "idioma_origen": a.idioma, "voz": a.voz, "borrar_originales": a.borrar_originales}
+    cfg = {**DEFECTO, "idioma_origen": a.idioma, "voz": a.voz, "borrar_originales": a.borrar_originales,
+           "junto_al_original": a.junto_al_original}
     escribir_atomico(curso / "doblaje.json", json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
     if (PERSONAL / "glosario.json").is_file():
         shutil.copy2(PERSONAL / "glosario.json", ap_dir / "glosario_personal.json")
@@ -150,6 +153,8 @@ def main() -> int:
     datos = {"TOTAL": len(fichas), "DURACION": f"{int(seg // 3600)} h {int(seg % 3600 // 60)} min",
              "SECCIONES": ", ".join(secciones), "PILOTOS": " y ".join(pilotos), "IDIOMA": a.idioma,
              "EJEMPLO_CLAVE": pilotos[-1], "EJEMPLO_RUTA": fichas[pilotos[-1]]["ruta"],
+             "UBICACION": ("| Carpeta de cada original | `<título original>_es.mp4`" if a.junto_al_original else
+                           "| `videos_es/` | `<clave> - <título original>.mp4`"),
              "BORRADO": ("El usuario **autorizó** eliminar cada original ya doblado y comprobado, solo con "
                          "`doblaje.py cerrar`." if a.borrar_originales else
                          "**No se elimina ningún original.** `doblaje.json` lo tiene desactivado: no lo cambies.")}

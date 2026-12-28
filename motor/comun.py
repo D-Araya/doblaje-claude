@@ -38,6 +38,7 @@ DEFECTO = {
     "max_tempo": 1.25,
     "max_atraso": 2.0,
     "nombres_originales": True,        # S01_L01 - Título original.mp4; false: S01_L01_es.mp4
+    "junto_al_original": False,        # true: el doblado va en la carpeta de su original, como «Título original_es.mp4»
     "borrar_originales": False,
 }
 ISO3 = {"en": "eng", "pt": "por", "fr": "fra", "de": "deu", "it": "ita", "ja": "jpn", "ko": "kor", "zh": "zho",
@@ -80,6 +81,9 @@ def video_es(clave: str) -> Path:
     """Ruta del MP4 doblado. Respeta el nombre corto de los cursos hechos antes de este cambio."""
     corto = VIDEOS / f"{clave}_es.mp4"
     reg = leer_json(REGISTRO).get(clave)
+    if CONFIG["junto_al_original"] and reg:
+        ruta = CURSO / reg["ruta"]
+        return ruta.with_name(f"{ruta.stem}_es.mp4")
     if not CONFIG["nombres_originales"] or not reg or corto.is_file():
         return corto
     return VIDEOS / nombre_final(clave, reg["ruta"])

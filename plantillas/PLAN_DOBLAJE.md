@@ -25,7 +25,7 @@ Cada video tiene una clave `SXX_LYY` (sección y lección). La lista válida est
 | `transcripciones/` | `<clave>_en.json`, `<clave>_transcripcion.md` (el sufijo `_en` significa «original», sea cual sea el idioma) |
 | `traducciones/` | `<clave>_es.txt` (**la escribe el agente**) y, generados, `_es.json`, `_es.md`, `_es.srt` |
 | `audios_es/` | `<clave>_es.mp3` |
-| `videos_es/` | `<clave> - <título original>.mp4` (el nombre lo pone la herramienta; no lo cambies): imagen sin recodificar, audio 1 español (predeterminado), audio 2 original, subtítulos |
+{{UBICACION}} (el nombre lo pone la herramienta; no lo cambies): imagen sin recodificar, audio 1 español (predeterminado), audio 2 original, subtítulos |
 | `verificacion/` | `<clave>.txt`: lo que Whisper oyó en el doblaje |
 
 ## 3. Fases
@@ -67,11 +67,12 @@ Tras el piloto y al empezar cada tema nuevo:
 
 ### Fase 5. Cerrar cada sección
 1. `doblaje.py huecos <claves>`: si un tramo tenía voz sin transcribir, recupéralo.
-2. `doblaje.py cerrar SXX`: audita la sección. Corrige lo que falle.
-3. `doblaje.py estado`: actualiza `apuntes/PROGRESO.md`.
+2. `doblaje.py desfases <claves>`: si un tramo quedó corrido, lee original y español, recoloca los textos en `<clave>_es.txt` y usa `rehacer`.
+3. `doblaje.py cerrar SXX`: audita la sección. Corrige lo que falle.
+4. `doblaje.py estado`: actualiza `apuntes/PROGRESO.md`.
 
 ### Fase 6. Cierre
-1. `doblaje.py huecos` y `doblaje.py revisar`, completos. Corrige lo que valga la pena y repite.
+1. `doblaje.py huecos`, `doblaje.py desfases` y `doblaje.py revisar`, completos. Corrige lo que valga la pena y repite.
 2. `doblaje.py pronunciacion guardar`: conserva las reglas nuevas para los próximos cursos.
 3. `doblaje.py auditar`, completo y después del último cambio, con la salida en `apuntes/logs/auditoria_final.log`. En cursos largos puede tardar más de 10 minutos: ejecútalo en segundo plano. Debe terminar con código 0 y `AUDITORIA: {{TOTAL}}/{{TOTAL}} OK, originales intactos o liberados con copia verificada`.
 4. Si es un solo video dividido en partes: `apuntes/capitulos_es.json` con los títulos en español y `doblaje.py unir`.

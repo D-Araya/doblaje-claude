@@ -419,6 +419,7 @@ En `doblaje.json`, dentro del curso:
 | `max_tempo` | `1.25` | Aceleración máxima de una frase |
 | `max_atraso` | `2.0` | Atraso máximo de una frase, en segundos |
 | `nombres_originales` | `true` | Los videos salen como `S01_L01 - Título original.mp4`; con `false`, `S01_L01_es.mp4` |
+| `junto_al_original` | `false` | Con `true`, cada video doblado queda en la carpeta de su original, como `Título original_es.mp4` (`preparar.py --junto-al-original`) |
 | `borrar_originales` | `false` | Autoriza a eliminar originales ya doblados |
 
 Para ver las voces disponibles: `uvx edge-tts --list-voices` (las españolas empiezan con `es-`). Después de cambiar la voz, ejecuta `rehacer`.
@@ -450,6 +451,7 @@ Desde la carpeta del curso, `python herramientas/doblaje.py ORDEN`:
 | `doblar S01_L01` | Genera la voz y monta el video |
 | `verificar leccion S01_L01` | Escucha el doblaje y lo compara |
 | `huecos` | Busca voz original sin transcribir |
+| `desfases` | Busca tramos donde la traducción quedó corrida respecto del original |
 | `revisar` | Crea el informe de revisión |
 | `donde S01_L01 3:10` | Ubica una frase por minuto o por texto |
 | `pronunciacion …` | Prueba términos y administra el glosario |
